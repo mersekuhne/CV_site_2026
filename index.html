@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Merse Kühne – egyetemi hallgató. Egyszerű, modern, egyoldalas önéletrajz weboldal."
+    />
+    <title>Merse Kühne – Önéletrajz</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#tartalom">Ugrás a tartalomra</a>
+
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <div class="brand" aria-label="Név és rövid cím">
+          <p class="brand-name">MERSE KÜHNE</p>
+          <p class="brand-title">Egyetemi hallgató</p>
+        </div>
+
+        <nav class="site-nav" aria-label="Oldal navigáció">
+          <ul class="nav-list">
+            <li>
+              <button
+                class="nav-link theme-toggle"
+                type="button"
+                data-theme-toggle
+                aria-label="Téma váltás (világos/sötét)"
+              >
+                Téma
+              </button>
+            </li>
+            <li><a class="nav-link" href="#fiok">Fiók</a></li>
+            <li>
+              <a class="nav-link" href="#esemenyek" data-auth-required
+                >Események</a
+              >
+            </li>
+            <li><a class="nav-link" href="#profil">Profil</a></li>
+            <li><a class="nav-link" href="#eredmenyek">Eredmények</a></li>
+            <li><a class="nav-link" href="#tanulmanyok">Tanulmányok</a></li>
+            <li><a class="nav-link" href="#keszsegek">Készségek</a></li>
+            <li><a class="nav-link" href="#kapcsolat">Kapcsolat</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="tartalom" class="site-main">
+      <section id="fiok" class="section" aria-labelledby="fiok-cim">
+        <div class="container">
+          <header class="section-header">
+            <h2 id="fiok-cim">Fiók</h2>
+            <p class="section-subtitle">
+              Demó belépés: az adatok csak a böngésződben tárolódnak (localStorage),
+              nem kerülnek szerverre.
+            </p>
+          </header>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="auth-tabs" role="tablist" aria-label="Fiók műveletek">
+                <button
+                  class="tab-button"
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                  aria-controls="login-panel"
+                  id="login-tab"
+                  data-auth-tab="login"
+                >
+                  Bejelentkezés
+                </button>
+                <button
+                  class="tab-button"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="signup-panel"
+                  id="signup-tab"
+                  data-auth-tab="signup"
+                >
+                  Regisztráció
+                </button>
+              </div>
+
+              <div class="auth-panels">
+                <div
+                  id="login-panel"
+                  class="auth-panel"
+                  role="tabpanel"
+                  aria-labelledby="login-tab"
+                >
+                  <form class="form" id="login-form">
+                    <label class="field">
+                      <span class="label">E-mail</span>
+                      <input
+                        class="input"
+                        name="email"
+                        type="email"
+                        autocomplete="email"
+                        required
+                        placeholder="name@example.com"
+                      />
+                    </label>
+                    <label class="field">
+                      <span class="label">Jelszó</span>
+                      <input
+                        class="input"
+                        name="password"
+                        type="password"
+                        autocomplete="current-password"
+                        required
+                        minlength="6"
+                        placeholder="Legalább 6 karakter"
+                      />
+                    </label>
+                    <button class="button" type="submit">Belépés</button>
+                    <p class="muted" id="login-message" aria-live="polite"></p>
+                  </form>
+                </div>
+
+                <div
+                  id="signup-panel"
+                  class="auth-panel"
+                  role="tabpanel"
+                  aria-labelledby="signup-tab"
+                  hidden
+                >
+                  <form class="form" id="signup-form">
+                    <label class="field">
+                      <span class="label">E-mail</span>
+                      <input
+                        class="input"
+                        name="email"
+                        type="email"
+                        autocomplete="email"
+                        required
+                        placeholder="name@example.com"
+                      />
+                    </label>
+                    <label class="field">
+                      <span class="label">Jelszó</span>
+                      <input
+                        class="input"
+                        name="password"
+                        type="password"
+                        autocomplete="new-password"
+                        required
+                        minlength="6"
+                        placeholder="Legalább 6 karakter"
+                      />
+                    </label>
+                    <button class="button" type="submit">Regisztráció</button>
+                    <p class="muted" id="signup-message" aria-live="polite"></p>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <div class="card" id="session-card">
+              <h3>Állapot</h3>
+              <p class="muted">
+                <span class="pill" data-session-state>Kijelentkezve</span>
+              </p>
+              <p class="muted">
+                Bejelentkezett felhasználó:
+                <strong><span data-session-email>—</span></strong>
+              </p>
+              <button
+                class="button button-ghost"
+                type="button"
+                data-logout
+                disabled
+              >
+                Kijelentkezés
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="esemenyek" class="section" aria-labelledby="esemenyek-cim">
+        <div class="container">
+          <header class="section-header">
+            <h2 id="esemenyek-cim">Események és naptár</h2>
+            <p class="section-subtitle">
+              Válaszd ki, mely eseményeket követed. A naptár a közelgő (kiválasztott)
+              eseményeket mutatja.
+            </p>
+          </header>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3>Események kiválasztása</h3>
+              <div class="muted" data-events-hint>
+                Jelentkezz be a kiválasztáshoz.
+              </div>
+              <div class="event-list" id="event-list" aria-live="polite"></div>
+            </div>
+
+            <div class="card">
+              <div class="calendar-head">
+                <h3 class="calendar-title" id="calendar-title">Naptár</h3>
+                <div class="calendar-actions">
+                  <button
+                    class="button button-small button-ghost"
+                    type="button"
+                    data-cal-prev
+                  >
+                    Előző
+                  </button>
+                  <button
+                    class="button button-small button-ghost"
+                    type="button"
+                    data-cal-today
+                  >
+                    Ma
+                  </button>
+                  <button
+                    class="button button-small button-ghost"
+                    type="button"
+                    data-cal-next
+                  >
+                    Következő
+                  </button>
+                </div>
+              </div>
+
+              <div class="calendar-grid" id="calendar-grid" aria-label="Havi naptár"></div>
+
+              <div class="divider"></div>
+
+              <h3>Közelgő események</h3>
+              <div class="upcoming" id="upcoming" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="hero" aria-labelledby="hero-cim">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <h1 id="hero-cim">Merse Kühne</h1>
+            <p class="lead">
+              Közgazdaságtan és adatelemzés iránt érdeklődő hallgató a Budapesti
+              Corvinus Egyetemen. Strukturált gondolkodás, gyors tanulás és
+              gyakorlati problémamegoldás.
+            </p>
+
+            <div class="hero-cta">
+              <a class="button" href="#kapcsolat">Kapcsolat</a>
+              <a class="button button-ghost" href="#tanulmanyok">Tanulmányok</a>
+            </div>
+          </div>
+
+          <aside class="hero-card" aria-label="Gyors infók">
+            <dl class="facts">
+              <div class="fact">
+                <dt>Helyszín</dt>
+                <dd>Budapest, Magyarország</dd>
+              </div>
+              <div class="fact">
+                <dt>Fókusz</dt>
+                <dd>Közgazdaságtan · Adatelemzés · Power BI</dd>
+              </div>
+              <div class="fact">
+                <dt>Elérhetőség</dt>
+                <dd>
+                  <a href="mailto:email@example.com">email@example.com</a>
+                </dd>
+              </div>
+            </dl>
+            <p class="muted">
+              Tipp: a fenti e-mail cím csak helyőrző — írd át a sajátodra.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="profil" class="section" aria-labelledby="profil-cim">
+        <div class="container">
+          <header class="section-header">
+            <h2 id="profil-cim">Profil</h2>
+            <p class="section-subtitle">
+              Rövid bemutatkozás a tanulmányokról és érdeklődési területekről.
+            </p>
+          </header>
+
+          <div class="card">
+            <p>
+              Jelenleg a Budapesti Corvinus Egyetemen tanulok, a Szakkollégiumi
+              Programban (SPM) is részt veszek. Érdekel a programozás és az
+              adatalapú gondolkodás; célom, hogy a közgazdasági szemléletet
+              gyakorlati analitikai eszközökkel (pl. Power BI) egészítsem ki.
+              Fontos számomra a fejlődés és a kitartó munka — a sport is
+              meghatározó része az életemnek.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="eredmenyek"
+        class="section"
+        aria-labelledby="eredmenyek-cim"
+      >
+        <div class="container">
+          <header class="section-header">
+            <h2 id="eredmenyek-cim">Tevékenységek és eredmények</h2>
+            <p class="section-subtitle">
+              Tanulmányi mérföldkövek és jelenlegi képzések.
+            </p>
+          </header>
+
+          <div class="grid-2">
+            <article class="card entry">
+              <h3>Emelt szintű érettségi</h3>
+              <ul class="list">
+                <li><strong>Matematika:</strong> 97%</li>
+                <li><strong>Informatika:</strong> 99%</li>
+              </ul>
+            </article>
+
+            <article class="card entry">
+              <h3>SPM felvételi</h3>
+              <p class="muted">
+                Eredmény: <strong>60 / 1400</strong> (a megadott rangsor/érték
+                alapján).
+              </p>
+            </article>
+
+            <article class="card entry">
+              <h3>Power BI</h3>
+              <p class="muted">
+                Folyamatban lévő képzés / kurzus (önképzés).
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="tanulmanyok"
+        class="section"
+        aria-labelledby="tanulmanyok-cim"
+      >
+        <div class="container">
+          <header class="section-header">
+            <h2 id="tanulmanyok-cim">Tanulmányok</h2>
+          </header>
+
+          <div class="stack">
+            <article class="card entry">
+              <div class="entry-top">
+                <h3>Budapesti Corvinus Egyetem</h3>
+                <p class="entry-meta">2024 –</p>
+              </div>
+              <p class="muted">
+                Közgazdasági tanulmányok, érdeklődés adatelemzés és digitális
+                eszközök iránt.
+              </p>
+            </article>
+
+            <article class="card entry">
+              <div class="entry-top">
+                <h3>Szakkollégiumi Program (SPM)</h3>
+                <p class="entry-meta">2024 –</p>
+              </div>
+              <p class="muted">Kiegészítő szakmai program és közösség.</p>
+            </article>
+
+            <article class="card entry">
+              <div class="entry-top">
+                <h3>Baár-Madas Református Gimnázium</h3>
+                <p class="entry-meta">2018 – 2024</p>
+              </div>
+              <p class="muted">
+                Emelt szintű matematika és informatika fókusz.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="keszsegek"
+        class="section"
+        aria-labelledby="keszsegek-cim"
+      >
+        <div class="container">
+          <header class="section-header">
+            <h2 id="keszsegek-cim">Készségek</h2>
+            <p class="section-subtitle">Soft skillek és munkastílus.</p>
+          </header>
+
+          <div class="card">
+            <ul class="chips" aria-label="Készségek listája">
+              <li>Problémamegoldás</li>
+              <li>Önálló tanulás</li>
+              <li>Csapatmunka</li>
+              <li>Precizitás</li>
+              <li>Időgazdálkodás</li>
+              <li>Kitartás</li>
+              <li>Rendszerszemlélet</li>
+              <li>Kommunikáció</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="kapcsolat"
+        class="section"
+        aria-labelledby="kapcsolat-cim"
+      >
+        <div class="container">
+          <header class="section-header">
+            <h2 id="kapcsolat-cim">Kapcsolat</h2>
+            <p class="section-subtitle">
+              Elérhetőségek és linkek (helyőrzőkkel).
+            </p>
+          </header>
+
+          <div class="grid-2">
+            <address class="card contact" aria-label="Elérhetőségek">
+              <dl class="contact-list">
+                <div>
+                  <dt>Telefon</dt>
+                  <dd><a href="tel:+36123456789">+36 12 345 6789</a></dd>
+                </div>
+                <div>
+                  <dt>E-mail</dt>
+                  <dd class="email-row">
+                    <a id="email-link" href="mailto:email@example.com"
+                      >email@example.com</a
+                    >
+                    <button
+                      class="button button-small button-ghost"
+                      type="button"
+                      data-copy-email
+                      aria-label="E-mail cím másolása"
+                    >
+                      Másolás
+                    </button>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Helyszín</dt>
+                  <dd>Budapest, Magyarország</dd>
+                </div>
+              </dl>
+            </address>
+
+            <div class="card">
+              <h3>Linkek</h3>
+              <ul class="list">
+                <li>
+                  <a href="https://www.linkedin.com/in/your-linkedin"
+                    >LinkedIn (helyőrző)</a
+                  >
+                </li>
+                <li>
+                  <a href="https://github.com/your-github">GitHub (helyőrző)</a>
+                </li>
+              </ul>
+              <p class="muted">
+                Ezeket a linkeket nyugodtan cseréld a saját profiljaidra.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="muted">
+          © <span data-year>2026</span> Merse Kühne. Minden jog fenntartva.
+        </p>
+        <a class="nav-link" href="#top">Vissza a tetejére</a>
+      </div>
+    </footer>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>
+
